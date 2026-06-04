@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Adobe Fonts / Typekit Test</title>
+
+  <link rel="stylesheet" href="https://use.typekit.net/qfr7lvy.css">
+
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 32px;
+      line-height: 1.5;
+    }
+
+    .test {
+      font-size: 40px;
+      margin: 24px 0;
+    }
+
+    .fallback {
+      font-family: sans-serif;
+    }
+
+    /* FONT_LIST — ids match Typekit font-family names from qfr7lvy.css */
+    .font-caflisch-script-pro {
+      font-family: "caflisch-script-pro", sans-serif;
+    }
+
+    .font-caliban-std {
+      font-family: "caliban-std", sans-serif;
+    }
+
+    .font-courier-std {
+      font-family: "courier-std", monospace;
+    }
+
+    .font-minion-3 {
+      font-family: "minion-3", serif;
+    }
+
+    .font-myriad-pro {
+      font-family: "myriad-pro", sans-serif;
+    }
+
+    .font-source-sans-3 {
+      font-family: "source-sans-3", sans-serif;
+    }
+
+    .font-source-serif-4 {
+      font-family: "source-serif-4", serif;
+    }
+  </style>
+</head>
+<body>
+  <h1>Adobe Fonts / Typekit Test</h1>
+
+  <p>
+    Open DevTools → Network and check whether requests to
+    <code>use.typekit.net</code> / <code>use.typekit.com</code>
+    load successfully.
+  </p>
+
+  <div class="test fallback">
+    Fallback sans-serif: The quick brown fox jumps over 1234567890
+  </div>
+
+  <div class="test font-caflisch-script-pro">
+    calfish script (caflisch-script-pro): The quick brown fox jumps over 1234567890
+  </div>
+
+  <div class="test font-caliban-std">
+    Caliban (caliban-std): The quick brown fox jumps over 1234567890
+  </div>
+
+  <div class="test font-courier-std">
+    Courier (courier-std): The quick brown fox jumps over 1234567890
+  </div>
+
+  <div class="test font-minion-3">
+    Minion (minion-3): The quick brown fox jumps over 1234567890
+  </div>
+
+  <div class="test font-myriad-pro">
+    Myriad (myriad-pro): The quick brown fox jumps over 1234567890
+  </div>
+
+  <div class="test font-source-sans-3">
+    Source Sans (source-sans-3): The quick brown fox jumps over 1234567890
+  </div>
+
+  <div class="test font-source-serif-4">
+    Source Serif (source-serif-4): The quick brown fox jumps over 1234567890
+  </div>
+
+  <script>
+    document.fonts.ready.then(() => {
+      console.log("Fonts loaded:");
+      for (const font of document.fonts) {
+        console.log(font.family, font.status);
+      }
+    });
+  </script>
+</body>
+</html>
